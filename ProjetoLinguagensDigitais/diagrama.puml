@@ -1,0 +1,60 @@
+@startuml diagrama_classes
+skinparam classAttributeIconSize 0
+skinparam monochrome true
+skinparam shadowing false
+
+class Proprietario {
+    - id : Integer
+    - nome : String
+    - cpf : String
+    - telefone : String
+    + toString() : String
+}
+
+class Modalidade {
+    - id : Integer
+    - nome : String
+    - categoria : String
+    + toString() : String
+}
+
+class Cavalo {
+    # id : Integer
+    # nome : String
+    # raca : String
+    # idade : Integer
+    # valorBase : Double
+    # proprietarioId : Integer
+    + getTipo() : String
+    + calcularValor() : Double
+    + toString() : String
+}
+
+class CavaloMatriz {
+    - paiCampeao : String
+    - maeCampea : String
+    - taxaCobertura : Double
+    + getTipo() : String
+    + calcularValor() : Double
+    + toString() : String
+}
+
+class Premiacao {
+    - id : Integer
+    - nomeEvento : String
+    - colocacao : Integer
+    - valorPremio : Double
+    - cavaloId : Integer
+    - modalidadeId : Integer
+    + toString() : String
+}
+
+' Heranca
+Cavalo <|-- CavaloMatriz : herda de
+
+' Relacionamentos
+Proprietario "1" o-- "0..*" Cavalo : possui >
+Cavalo "1" *-- "0..*" Premiacao : possui >
+Modalidade "1" o-- "0..*" Premiacao : refere-se a <
+
+@enduml

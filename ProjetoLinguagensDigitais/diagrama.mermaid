@@ -1,0 +1,100 @@
+classDiagram
+    direction TB
+
+    class Proprietario {
+        -Integer id
+        -String nome
+        -String cpf
+        -String telefone
+        +getId() Integer
+        +setId(Integer id) void
+        +getNome() String
+        +setNome(String nome) void
+        +getCpf() String
+        +setCpf(String cpf) void
+        +getTelefone() String
+        +setTelefone(String telefone) void
+        +toString() String
+    }
+
+    class Modalidade {
+        -Integer id
+        -String nome
+        -String categoria
+        +getId() Integer
+        +setId(Integer id) void
+        +getNome() String
+        +setNome(String nome) void
+        +getCategoria() String
+        +setCategoria(String categoria) void
+        +toString() String
+    }
+
+    class Cavalo {
+        #Integer id
+        #String nome
+        #String raca
+        #Integer idade
+        #Double valorBase
+        #Integer proprietarioId
+        +getId() Integer
+        +setId(Integer id) void
+        +getNome() String
+        +setNome(String nome) void
+        +getRaca() String
+        +setRaca(String raca) void
+        +getIdade() Integer
+        +setIdade(Integer idade) void
+        +getValorBase() Double
+        +setValorBase(Double valorBase) void
+        +getProprietarioId() Integer
+        +setProprietarioId(Integer proprietarioId) void
+        +getTipo() String
+        +calcularValor() Double
+        +toString() String
+    }
+
+    class CavaloMatriz {
+        -String paiCampeao
+        -String maeCampea
+        -Double taxaCobertura
+        +getPaiCampeao() String
+        +setPaiCampeao(String paiCampeao) void
+        +getMaeCampea() String
+        +setMaeCampea(String maeCampea) void
+        +getTaxaCobertura() Double
+        +setTaxaCobertura(Double taxaCobertura) void
+        +getTipo() String
+        +calcularValor() Double
+        +toString() String
+    }
+
+    class Premiacao {
+        -Integer id
+        -String nomeEvento
+        -Integer colocacao
+        -Double valorPremio
+        -Integer cavaloId
+        -Integer modalidadeId
+        +getId() Integer
+        +setId(Integer id) void
+        +getNomeEvento() String
+        +setNomeEvento(String nomeEvento) void
+        +getColocacao() Integer
+        +setColocacao(Integer colocacao) void
+        +getValorPremio() Double
+        +setValorPremio(Double valorPremio) void
+        +getCavaloId() Integer
+        +setCavaloId(Integer cavaloId) void
+        +getModalidadeId() Integer
+        +setModalidadeId(Integer modalidadeId) void
+        +toString() String
+    }
+
+    %% Heranca
+    Cavalo <|-- CavaloMatriz : herda de
+
+    %% Relacionamentos
+    Proprietario "1" --> "0..*" Cavalo : possui
+    Cavalo "1" --> "0..*" Premiacao : conquista
+    Modalidade "1" --> "0..*" Premiacao : categoriza
